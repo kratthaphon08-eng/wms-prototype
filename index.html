@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WMS Prototype</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:20px;
+}
+table{
+border-collapse: collapse;
+width:100%;
+margin-top:10px;
+}
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:left;
+}
+input,button{
+padding:8px;
+margin:5px;
+}
+</style>
+</head>
+<body>
+ 
+<h2>Warehouse Management System</h2>
+ 
+<input type="text" id="item" placeholder="MAT.ID">
+<input type="text" id="desc" placeholder="Description">
+<input type="number" id="qty" placeholder="Qty">
+<button onclick="receive()">รับสินค้า</button>
+<button onclick="issue()">เบิกสินค้า</button>
+ 
+<table>
+<thead>
+<tr>
+<th>MAT.ID</th>
+<th>Description</th>
+<th>Stock</th>
+</tr>
+</thead>
+<tbody id="stockTable"></tbody>
+</table>
+ 
+<script>
+let stock = JSON.parse(localStorage.getItem('stock')) || [];
+ 
+function saveData(){
+localStorage.setItem('stock', JSON.stringify(stock));
+renderTable();
+}
+ 
+function receive(){
+let item=document.getElementById('item').value;
+let desc=document.getElementById('desc').value;
+let qty=parseInt(document.getElementById('qty').value);
+ 
+let found=stock.find(x=>x.item===item);
+ 
+if(found){
+found.qty += qty;
+}else{
+stock.push({item,desc,qty});
+}
+ 
+saveData();
+}
+ 
+function issue(){
+let item=document.getElementById('item').value;
+let qty=parseInt(document.getElementById('qty').value);
+ 
+let found=stock.find(x=>x.item===item);
+ 
+if(found){
+found.qty -= qty;
+if(found.qty < 0) found.qty = 0;
+}
+ 
+saveData();
+}
+ 
+function renderTable(){
+let html='';
+stock.forEach(s=>{
+html+=`
+<tr>
+<td>${s.item}</td>
+<td>${s.desc}</td>
+<td>${s.qty}</td>
+</tr>`;
+});
+ 
+document.getElementById('stockTable').innerHTML=html;
+}
+ 
+renderTable();
+</script>
+ 
+</body>
+</html>
