@@ -49,8 +49,11 @@ margin:5px;
 let stock = JSON.parse(localStorage.getItem('stock')) || [];
  
 function saveData(){
+
 localStorage.setItem('stock', JSON.stringify(stock));
+
 renderTable();
+
 }
  
 function receive(){
@@ -84,22 +87,41 @@ saveData();
 }
  
 function renderTable(){
+
 let html='';
-stock.forEach(s=>{
-html+=`
+
+stock.forEach(function(s){
+
+html += `
 <tr>
 <td>${s.item}</td>
 <td>${s.desc}</td>
 <td>${s.qty}</td>
-</tr>`;
+</tr>
+`;
+
 });
- 
-document.getElementById('stockTable').innerHTML=html;
+
+document.getElementById('stockTable').innerHTML = html;
+
 }
  
 renderTable();
-Error loading libraries. Please check the console for details.
+
 </script>
- 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://ajkpzuecrqhsnoqvbosq.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_NM1lb64QPXd13QklwvDmtA_H7xxJ0ie';
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log('Supabase Connected');
+</script>
 </body>
 </html>
